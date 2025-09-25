@@ -1,0 +1,3 @@
+task: allegro_gaiting
+env_name: allegro_gaiting
+description: To imbue the agent with the ability to reposition and reorient objects to a target position and orientation by re-grasping or finger gaiting, where contacts with the object must be detached and re-positioned locally during manipulation.

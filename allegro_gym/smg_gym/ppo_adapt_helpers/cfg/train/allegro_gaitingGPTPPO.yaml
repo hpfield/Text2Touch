@@ -1,0 +1,46 @@
+algo: PPO
+load_path: ${..checkpoint}
+network:
+  mlp:
+    units:
+    - 512
+    - 256
+    - 128
+  priv_mlp:
+    units:
+    - 256
+    - 128
+    - 8
+ppo:
+  bounds_loss_coef: 0.0001
+  clip_value: true
+  critic_coef: 4
+  e_clip: 0.2
+  entropy_coef: 0.0
+  gamma: 0.99
+  grad_norm: 1.0
+  horizon_length: 8
+  kl_threshold: 0.02
+  learning_rate: 5e-3
+  max_agent_steps: ${resolve_default:200000000,${...max_iterations}}
+  mini_epochs: 5
+  minibatch_size: 4096
+  normalize_advantage: true
+  normalize_input: true
+  normalize_value: true
+  num_actors: ${...task.env.num_envs}
+  output_name: debug
+  priv_info: false
+  priv_info_embed_dim: 8
+  proprio_adapt: false
+  reward_scale: 0.01
+  save_best_after: 0
+  save_frequency: 500
+  seq_length: 4
+  tau: 0.95
+  trainable_modules: prioprio_adapt
+  truncate_grads: true
+  use_proprio_hist_teacher: false
+  value_bootstrap: true
+  write_stats: true
+seed: ${..seed}

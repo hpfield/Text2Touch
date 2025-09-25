@@ -1,0 +1,56 @@
+# used to create the object
+name: Ur5Edge
+
+physics_engine: ${..physics_engine}
+
+# if given, will override the device setting in gym. 
+env:
+  numEnvs: ${resolve_default:1024,${...num_envs}} 
+  envSpacing: 1.5
+  episodeLength: 50  
+  enableDebugVis: False
+
+  clipObservations: 999999
+  clipActions: 1
+  numActions: 6
+
+  startPositionNoise: 0.0
+  startRotationNoise: 0.0
+
+  numProps: 2 # For edge and goal indicator. 
+  actionScale: 1
+
+  asset:
+    assetRoot: "../../assets"
+    assetFileNameRobot: "urdf/tactile_sim_assets/embodiment_assets/combined_urdfs/ur5_standard_tactip.urdf"  
+    assetFileNamePlane: "urdf/tactile_sim_assets/shared_assets/environment_objects/plane/plane.urdf"  
+    assetFilenameTable: "urdf/tactile_sim_assets/shared_assets/environment_objects/table/table.urdf"  
+    assetFileNameEdge: "urdf/edge_follow/long_edge_flat/long_edge.urdf"  
+    assetFileNameGoalIndicator: "urdf/edge_follow/sphere_indicator.urdf"  
+
+  # set to True if you use camera sensors in the environment
+  enableCameraSensors: False
+
+sim:
+  dt: 0.0166 
+  substeps: 2
+  up_axis: "z"
+  use_gpu_pipeline:  ${eq:${...pipeline},"gpu"} 
+  gravity: [0.0, 0.0, -9.81]
+  physx:
+    num_threads: ${....num_threads}
+    solver_type: ${....solver_type}
+    use_gpu: ${contains:"cuda",${....sim_device}}  # set to False to run on CPU
+    num_position_iterations: 6 # The physics engine uses this many iterations to solve the positions of objects in each simulation step
+    num_velocity_iterations: 1 #! Number of iterations the physics engine uses to solve for the velocities of objects
+    contact_offset: 0.005 #! Distance at which the physics simulator starts to consider two objects as touching probably in meters
+    rest_offset: 0.0 # Distance at which two stationary objects can be considered to be resting on each other
+    bounce_threshold_velocity: 0.2 # Minimum velocity an object must have before the physics engine calculates how much it will bounce off the colliding object
+    max_depenetration_velocity: 1000.0 # Sets the velocity at which objects are separated by the simulation in the event they penetrate each other (which is an error)
+    default_buffer_size_multiplier: 5.0 # Scales the internal buffers like collision and contact by this number to reduce costly memory reallocation in simulation
+    max_gpu_contact_pairs: 1048576 # Defines the max number of contact pairs that will be handled in a single simulation step (1024*1024)
+    num_subscenes: ${....num_subscenes} # In parent config (set to 4)
+    contact_collection: 1 # Setting to 1 considers contact info only on the last substep of the sim step. Balance between performance and access to recent contact data
+
+task:
+  randomize: True  # Randomization might be important for robustness

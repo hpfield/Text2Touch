@@ -1,0 +1,562 @@
+# used to create the object
+name: allegro_gaiting
+
+physics_engine: ${..physics_engine}
+
+on_evaluation: False
+
+# if given, will override the device setting in gym.
+env:
+  env_name: allegro_gaiting
+  # num_envs: 1
+  # num_envs: 1024
+  # num_envs: 2048
+  num_envs: 4096
+  # num_envs: 8192
+  # num_envs: ${resolve_default:1024,${...num_envs}}
+  # num_envs: 16384
+
+  env_spacing: 0.5
+  enable_debug_vis: True
+
+  # env settings
+  use_obj_urdf: False
+
+  # obj_urdf: box
+  obj_urdf: cylinder
+  # obj_urdf: sphere
+
+  # obj_name: 'sphere'
+  # obj_name: 'box'
+  obj_name: 'capsule'
+  # obj_name: 'rand'
+  
+  obj_dim: ''
+
+  # hand_name: 'allegro_digitac_v2_inw.urdf'                  # standard 90 degree pinky 
+  hand_name: 'allegro_digitac_v2_inw_90_45_90.urdf'
+  # hand_name: 'allegro_digitac_v2_inw_45_45_45.urdf'
+
+  use_cached_grasps: True
+  cached_grasp_name: 'rand_gravity_pos_inw'
+  max_cached_grasp_size: 10000
+
+  rotateIncrementDegrees: 30
+  default_pivot_axel: [0.0, 0.0, 1.0]
+  align_pivot_with_symmetry: False
+  clip_observations: 5.0
+  clip_actions: 1.0
+
+  enable_dof_force_sensors: True
+  contact_sensor_modality: 'default'
+  # contact_sensor_modality: 'ft_sensor'
+  # contact_sensor_modality: 'rich_cpu'
+  contact_pose_range_sim: 50
+  contact_pose_range_real: 30
+  contact_force_mag_range_sim: 5.0
+  contact_force_mag_range_real: 3.0
+
+  enable_vision_camera: False
+  vision_modality: 'rgb'
+  camera_img_height: 256
+  camera_img_width: 256
+
+  # action settings
+  # actions_scale: 0.08727         # 5 degrees (set to match max_position_delta_rad)
+  # actions_scale: 0.04363          # 2.5 degrees
+  # actions_scale: 0.03490          # 2 degrees
+  # actions_scale: 0.02618            # 1.5 degrees
+  actions_scale: 0.01745            # 1 degrees
+  actions_ema: 0.75
+  control_frequency_inv: 3
+  use_sim_pd_control: True
+  command_mode: 'position'
+  # command_mode: 'velocity'
+  # command_mode: 'torque'
+  use_cached_control_param: True
+  control_param_path: sim_pd_control_sim_param_thumb
+
+  # shared reward/termination
+  episode_length: 600
+  fall_reset_dist: 0.1
+  axis_deviat_reset_dist: 0.785
+  success_tolerance: 0.025
+  av_factor: 0.01
+  
+  # sparse reward components
+  reach_goal_bonus: 500.0
+  early_reset_penalty: 50.0
+
+  # precision grasp components
+  require_contact: False
+  require_n_bad_contacts: False
+  lamda_good_contact: 0.0
+  lamda_bad_contact: 0.0
+  lambda_tip_obj_dist: 0.0
+  lambda_contact_normal_penalty: 0.0
+  lambda_contact_normal_rew: 0.0
+  lambda_tip_force_penalty: 0.0
+
+  # obj stability
+  lambda_com_dist: 0.0 # 10.0
+  lambda_linvel_penalty: 0.0 # 1.0
+  lambda_axis_cos_dist: 0.0 # 1.0
+
+  # hand smoothness
+  lambda_pose_penalty: 0.0
+  lambda_torque_penalty: 0.0
+  lambda_work_penalty: 0.0
+
+  # rot reward params
+  # rotation reward based on distance keypoint goaal
+  lambda_rot: 0.0 # 0.01 
+  rot_eps: 0.0 # 0.1
+  # rotation reward based on change in rotation
+  lambda_delta_rot: 5.0 
+  delta_rot_clip_min: -0.025
+  delta_rot_clip_max: 0.025
+
+  # angvel reward params
+  lambda_av: 0.0
+  av_clip_min: -0.5
+  av_clip_max: 0.5
+  lambda_av_penalty: 1.0
+  desired_max_av: 0.6
+  desired_min_av: 0.0
+
+  # keypoint reward params
+  lambda_kp: 1.0
+  kp_lgsk_scale: 50.0
+  kp_lgsk_eps: 2.0
+
+rand_params:
+  randomize: True
+  randomize_param_freq: 1000
+  rand_hand_orn: True
+  rand_hand_joints: False
+  rand_joint_noise: 0.03
+  rand_obj_init_pos: False
+  rand_obj_init_orn: False
+
+  # Object sets
+  rand_obj_dim: True
+  rand_obj_set_name: '90_45_90_10k'
+  use_dim_list: True                    # If true, will use the dim list above, else a randomdim is generated between ranges
+  rand_obj_scale: False
+  rand_obj_scale_list: [0.8, 1.0, 1.2]
+  use_scale_list: False                 # If true, will use the scale list above, else a random scale is generated between ranges
+  rand_obj_urdf: False
+  # obj_urdf_list: [cylinder, icosahedron, ellipsoid, hexagonal_prism, torus, ovaloid]    # easy objects
+  # obj_urdf_list: [alarm_clock, train, elephant, rubber_duck, stanford_bunny, camera]    # hard objects
+  obj_urdf_list: [cylinder, icosahedron, ellipsoid, hexagonal_prism, torus, ovaloid, alarm_clock, train, elephant, rubber_duck, stanford_bunny, camera]    # hard objects
+  rand_obj_mass: True
+  rand_obj_com: True
+  rand_pivot_pos: False
+  rand_pivot_axel: 'none'
+  # rand_pivot_axel: 'full_rand'
+  # rand_pivot_axel: 'cardinal'
+  # rand_pivot_axel: 'rand_in_limit'
+  rand_pivot_axel_limit: 1.0            # 0.0: randomization around +z-axis. 1.0: full randomisation from +z-axis to -z-axis.
+  rand_gravity: False
+  rand_gravity_freq: 500000
+  rand_forces: False
+  force_obj_mass_scale: 1.0
+  hand_gravity_forces: False
+  rand_disturbances: True
+  disturbance_force_scale: 2.0
+  disturbance_force_prob: 0.25
+  disturbance_force_decay: 0.99
+  rand_pd_gain_noise: True
+  p_gain_noise: 0.1
+  d_gain_noise: 0.1
+  contact_force_ema: 0.5
+  rand_contact_pose_noise: 0.01745  # 1 degrees
+  rand_fingertip_pos_noise: 0.005
+  rand_fingertip_orn_noise: 0.01
+  rand_actions_noise: False
+  rand_actions_noise_scale: 0.01
+  
+curriculum:
+  eval_num: 10000
+
+  # Adaptive rotation axis curriculum
+  # rotation_axis: 
+  #   initial_value: 0.2
+  #   final_value: 1.0
+  #   delta_value: 0.2
+  #   min_success_update: 6.0
+  #   min_frame_update: 25000000
+
+  # Linearly schedule observation masking
+  # obs_masking:
+  #   masking: False
+  #   masking_ratio:
+  #     # For linear scheduling
+  #     start_step: 0
+  #     end_step:   200000000
+      # Ror adaptive scheduling
+      # initial_value: 0.05
+      # final_value: 1.0
+      # delta_value: 0.1
+      # min_success_update: 2.0
+      # min_frame_update: 10000000
+
+  # Reward curriculum
+  reward_curriculum:
+    active: True 
+    min_success_update: 1.0
+    max_success_update: 2.0
+
+  # Gravity curriculum
+  gravity_curriculum:
+    active: False
+    update_freq: 1
+    min_success_update: 1.0
+    max_success_update: 2.0
+
+sim:
+  dt: 0.033333
+  # dt: 0.016667
+  # dt: 0.008333
+  substeps: 2
+  up_axis: "z"
+  use_gpu_pipeline: ${eq:${...pipeline},"gpu"}
+  gravity: [0.0, 0.0, -9.81]
+  # gravity: [0.0, 0.0, 0.0]
+  physx:
+    num_threads: ${....num_threads}
+    solver_type: ${....solver_type}
+    use_gpu: ${contains:"cuda",${....sim_device}}
+    num_position_iterations: 8
+    num_velocity_iterations: 0
+    max_gpu_contact_pairs: 8388608
+    contact_offset: 0.002
+    rest_offset: 0.0
+    bounce_threshold_velocity: 0.2
+    max_depenetration_velocity: 1000.0
+    default_buffer_size_multiplier: 5.0
+    contact_collection: 2
+
+
+normalize_obs: False
+asymmetric_obs: False
+priv_obs: False
+history_obs: True
+
+
+enabled_obs:
+
+    # history length
+    n_timesteps: 1
+
+    # proprio
+    joint_pos: True
+    joint_vel: False
+    joint_eff: False
+    fingertip_pos: True
+    fingertip_orn: False
+    latest_action: False
+    prev_action: True
+    target_joint_pos: False
+    hand_orn: False
+
+    # default contacts
+    bool_tip_contacts: True
+    net_tip_contact_forces: True
+    net_tip_contact_force_mags: False
+
+    # ft sensor contacts req
+    ft_sensor_contact_forces: False
+    ft_sensor_contact_torques: False
+
+    # rich contacts req
+    tip_contact_positions: False
+    tip_contact_normals: False
+    tip_contact_force_mags: False
+    tip_contact_pose: False
+    tip_contact_pose_low_dim: False
+    tip_contact_pose_bins: False
+
+    # historical finger contacts
+    tip_contact_history: True
+
+    # privaliged object
+    object_pos: False
+    object_orn: False
+    object_kps: False
+    object_linvel: False
+    object_angvel: False
+    object_forces: False
+    object_masses: False
+    object_dims: False
+    object_scales: False
+    object_com: False
+    goal_pos: False
+    goal_orn: False
+    goal_kps: False
+    active_quat: False
+
+    # task specific conditioning
+    pivot_axel_vec: False
+    pivot_axel_pos: False
+    desired_sym_pivot_axel: False
+
+enabled_states:
+    # proprio
+    joint_pos: True
+    joint_vel: True
+    joint_eff: True
+    fingertip_pos: True
+    fingertip_orn: True
+    latest_action: True
+    prev_action: False
+    target_joint_pos: False
+    hand_orn: False
+
+    # default contacts
+    bool_tip_contacts: True
+    net_tip_contact_forces: True
+    net_tip_contact_force_mags: True
+
+    # ft sensor contacts req
+    ft_sensor_contact_forces: False
+    ft_sensor_contact_torques: False
+
+    # rich contacts req
+    tip_contact_positions: False
+    tip_contact_normals: False
+    tip_contact_force_mags: False
+    tip_contact_pose: True
+    tip_contact_pose_low_dim: False
+    tip_contact_pose_bins: False
+
+    # historical finger contacts
+    tip_contact_history: False
+
+    # privaliged object
+    object_pos: True
+    object_orn: True
+    object_kps: False
+    object_linvel: False
+    object_angvel: False
+    object_forces: False
+    object_masses: False
+    object_dims: False
+    object_scales: False
+    object_com: False
+    goal_pos: False
+    goal_orn: False
+    goal_kps: False
+    active_quat: False
+
+    # task specific conditioning
+    pivot_axel_vec: False
+    pivot_axel_pos: False
+    desired_sym_pivot_axel: False
+
+# priviliged info network inputs
+enabled_priv_obs:
+    # proprio
+    joint_pos: False
+    joint_vel: False
+    joint_eff: False
+    fingertip_pos: False
+    fingertip_orn: False
+    latest_action: False
+    prev_action: False
+    target_joint_pos: False
+    hand_orn: False
+
+    # default contacts
+    bool_tip_contacts: False
+    net_tip_contact_forces: False
+    net_tip_contact_force_mags: False
+
+    # ft sensor contacts req
+    ft_sensor_contact_forces: False
+    ft_sensor_contact_torques: False
+
+    # rich contacts req
+    tip_contact_positions: False
+    tip_contact_normals: False
+    tip_contact_force_mags: False
+    tip_contact_pose: False
+    tip_contact_pose_low_dim: False
+    tip_contact_pose_bins: False
+
+    # historical finger contacts
+    tip_contact_history: False
+
+    # privaliged object
+    object_pos: True
+    object_orn: True
+    object_kps: False
+    object_linvel: True
+    object_angvel: True
+    object_forces: False
+    object_masses: False
+    object_dims: False
+    object_scales: False
+    object_com: False
+    goal_pos: True
+    goal_orn: True
+    goal_kps: False
+    active_quat: True
+
+    # task specific conditioning
+    pivot_axel_vec: False
+    pivot_axel_pos: False
+    desired_sym_pivot_axel: False
+
+enabled_history_obs:
+
+    # history_len
+    history_obs_len: 30
+
+    # proprio
+    joint_pos: True
+    joint_vel: False
+    joint_eff: False
+    fingertip_pos: False
+    fingertip_orn: False
+    latest_action: False
+    prev_action: True
+    target_joint_pos: True
+    hand_orn: False
+
+    # default contacts
+    bool_tip_contacts: True
+    net_tip_contact_forces: False
+    net_tip_contact_force_mags: False
+
+    # ft sensor contacts req
+    ft_sensor_contact_forces: False
+    ft_sensor_contact_torques: False
+
+    # rich contacts req
+    tip_contact_positions: False
+    tip_contact_normals: False
+    tip_contact_force_mags: False
+    tip_contact_pose: False
+    tip_contact_pose_low_dim: False
+    tip_contact_pose_bins: False
+
+    # historical finger contacts
+    tip_contact_history: False
+
+    # privaliged object
+    object_pos: False
+    object_orn: False
+    object_kps: False
+    object_linvel: False
+    object_angvel: False
+    object_forces: False
+    object_masses: False
+    object_dims: False
+    object_scales: False
+    object_com: False
+    goal_pos: False
+    goal_orn: False
+    goal_kps: False
+    active_quat: False
+
+    # task specific conditioning
+    pivot_axel_vec: True
+    pivot_axel_pos: False
+    desired_sym_pivot_axel: False
+
+domain_randomization:
+  randomize: False
+  dr_params:
+
+    frequency: 1000   # Define how many simulation steps between generating new randomizations
+
+    observations:
+      range: [0, .002] # range for the white noise
+      range_correlated: [0, .000 ] # range for correlated noise, refreshed with freq `frequency`
+      operation: "additive"
+      distribution: "gaussian"
+      # schedule: "linear"   # "constant" is to turn on noise after `schedule_steps` num steps
+      # schedule_steps: 40000
+
+    actions:
+      range: [0., .01]
+      range_correlated: [0, .005] # range for correlated noise, refreshed with freq `frequency`
+      operation: "additive"
+      distribution: "gaussian"
+      # schedule: "linear"  # "linear" will linearly interpolate between no rand and max rand
+      # schedule_steps: 40000
+
+    sim_params:
+      gravity:
+        range: [0, 0.4]
+        operation: "additive"
+        distribution: "gaussian"
+        # schedule: "linear"  # "linear" will linearly interpolate between no rand and max rand
+        # schedule_steps: 40000
+
+    actor_params:
+      hand:
+        # color: True
+        dof_properties:
+          damping:
+            range: [0.3, 3.0]
+            operation: "scaling"
+            distribution: "loguniform"
+            # schedule: "linear"  # "linear" will scale the current random sample by `min(current num steps, schedule_steps) / schedule_steps`
+            # schedule_steps: 30000
+          stiffness:
+            range: [0.75, 1.5]
+            operation: "scaling"
+            distribution: "loguniform"
+            # schedule: "linear"  # "linear" will scale the current random sample by `min(current num steps, schedule_steps) / schedule_steps`
+            # schedule_steps: 30000
+          lower:
+            range: [0, 0.01]
+            operation: "additive"
+            distribution: "gaussian"
+            # schedule: "linear"  # "linear" will scale the current random sample by `min(current num steps, schedule_steps) / schedule_steps`
+            # schedule_steps: 30000
+
+          upper:
+            range: [0, 0.01]
+            operation: "additive"
+            distribution: "gaussian"
+            # schedule: "linear"  # "linear" will scale the current random sample by `min(current num steps, schedule_steps) / schedule_steps`
+            # schedule_steps: 30000
+
+        rigid_body_properties:
+          mass:
+            range: [0.5, 1.5]
+            operation: "scaling"
+            distribution: "uniform"
+            setup_only: True # Property will only be randomized once before simulation is started. See Domain Randomization Documentation for more info.
+            # schedule: "linear"  # "linear" will scale the current random sample by `min(current num steps, schedule_steps) / schedule_steps`
+            # schedule_steps: 30000
+        rigid_shape_properties:
+          friction:
+            num_buckets: 250
+            range: [0.75, 1.25]
+            operation: "scaling"
+            distribution: "uniform"
+            # schedule: "linear"  # "linear" will scale the current random sample by `min(current num steps, schedule_steps) / schedule_steps`
+            # schedule_steps: 30000
+
+      object:
+        color: False
+
+        rigid_body_properties:
+          mass:
+            range: [0.75, 1.25]
+            operation: "scaling"
+            distribution: "uniform"
+            setup_only: True
+
+        rigid_shape_properties:
+          friction:
+            num_buckets: 250
+            range: [0.75, 1.25]
+            operation: "scaling"
+            distribution: "uniform"
+            # schedule: "linear"  # "linear" will scale the current random sample by `min(current num steps, schedule_steps) / schedule_steps`
+            # schedule_steps: 30000

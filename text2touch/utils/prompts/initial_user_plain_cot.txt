@@ -1,0 +1,6 @@
+The Python environment is {task_obs_code_string}. 
+Write a reward function for the following task: {task_description}. 
+When formatting your response, ensure that you:
+- Design the reward function signature to include only the class variables that you use in the reward function body, and that you never prepend a variable with "self."
+- Spell the variables you use exactly as they are provided in the python environment and the example reward function signature
+- Structure the reward function in the @torch.jit.script style provided

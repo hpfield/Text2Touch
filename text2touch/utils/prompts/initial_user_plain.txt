@@ -1,0 +1,2 @@
+The Python environment is {task_obs_code_string}. Write a reward function for the following task: {task_description}. 
+Remember, you MUST conform to the @torch.jit.script style as mentioned before. Do not prepend any variables with "self.".

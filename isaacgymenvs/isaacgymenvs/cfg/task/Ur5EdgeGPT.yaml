@@ -1,0 +1,48 @@
+env:
+  actionScale: 3
+  asset:
+    assetFileNameEdge: urdf/edge_follow/long_edge_flat/long_edge.urdf
+    assetFileNameGoalIndicator: urdf/edge_follow/sphere_indicator.urdf
+    assetFileNamePlane: urdf/tactile_sim_assets/shared_assets/environment_objects/plane/plane.urdf
+    assetFileNameRobot: urdf/tactile_sim_assets/embodiment_assets/combined_urdfs/ur5_standard_tactip.urdf
+    assetFilenameTable: urdf/tactile_sim_assets/shared_assets/environment_objects/table/table.urdf
+    assetRoot: ../../assets
+  clipActions: 1
+  clipObservations: 5.0
+  enableCameraSensors: false
+  enableDebugVis: false
+  envSpacing: 1.5
+  env_name: ur5_edgeGPT
+  episodeLength: 500
+  numActions: 6
+  numEnvs: ${resolve_default:1024,${...num_envs}}
+  numProps: 2
+  startPositionNoise: 0.5
+  startRotationNoise: 0.5
+name: Ur5EdgeGPT
+physics_engine: ${..physics_engine}
+sim:
+  dt: 0.0166
+  gravity:
+  - 0.0
+  - 0.0
+  - -9.81
+  physx:
+    bounce_threshold_velocity: 0.2
+    contact_collection: 1
+    contact_offset: 0.005
+    default_buffer_size_multiplier: 5.0
+    max_depenetration_velocity: 1000.0
+    max_gpu_contact_pairs: 1048576
+    num_position_iterations: 6
+    num_subscenes: ${....num_subscenes}
+    num_threads: ${....num_threads}
+    num_velocity_iterations: 1
+    rest_offset: 0.0
+    solver_type: ${....solver_type}
+    use_gpu: ${contains:"cuda",${....sim_device}}
+  substeps: 1
+  up_axis: z
+  use_gpu_pipeline: ${eq:${...pipeline},"gpu"}
+task:
+  randomize: true

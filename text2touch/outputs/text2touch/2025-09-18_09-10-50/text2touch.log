@@ -1,0 +1,21 @@
+[2025-09-18 09:10:51,026][root][INFO] - Workspace: /home/harry/Documents/tactile-eureka/eureka/outputs/text2touch/2025-09-18_09-10-50
+[2025-09-18 09:10:51,026][root][INFO] - Project Root: /home/harry/Documents/tactile-eureka/eureka
+[2025-09-18 09:10:51,026][root][INFO] - LLM Provider: openai
+[2025-09-18 09:10:51,026][root][INFO] - Using LLM: gpt-5-nano
+[2025-09-18 09:10:51,026][root][INFO] - Task: allegro_gaiting
+[2025-09-18 09:10:51,026][root][INFO] - env: allegro_gaiting
+[2025-09-18 09:10:51,026][root][INFO] - Task description: To imbue the agent with the ability to reposition and reorient objects to a target position and orientation by re-grasping or finger gaiting, where contacts with the object must be detached and re-positioned locally during manipulation.
+[2025-09-18 09:10:51,026][root][INFO] - Human Feedback: False
+[2025-09-18 09:10:51,026][root][INFO] - Force Improve: False
+[2025-09-18 09:10:51,026][root][INFO] - Gravity Curriculum: True
+[2025-09-18 09:10:51,026][root][INFO] - Bonus Penalty: False
+[2025-09-18 09:10:51,027][root][INFO] - Modified Reward Signature: False
+[2025-09-18 09:10:51,027][root][INFO] - Using Checkpoint: False
+[2025-09-18 09:10:51,080][root][INFO] - got client
+[2025-09-18 09:10:51,080][root][INFO] - Iteration <built-in function iter>: Generating 2 samples with gpt-5-nano
+[2025-09-18 09:14:05,660][httpx][INFO] - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-09-18 09:14:05,671][root][INFO] - Iteration 0: Prompt Tokens: 4088, Completion Tokens: 61059, Total Tokens: 65147
+[2025-09-18 09:14:05,672][root][INFO] - Iteration 0: Processing Code Run 0
+[2025-09-18 09:15:06,009][root][INFO] - Iteration 0: Code Run 0 timed out after 60 seconds.
+[2025-09-18 09:15:06,010][root][INFO] - Iteration 0: Processing Code Run 1
+[2025-09-18 09:16:06,338][root][INFO] - Iteration 0: Code Run 1 timed out after 60 seconds.

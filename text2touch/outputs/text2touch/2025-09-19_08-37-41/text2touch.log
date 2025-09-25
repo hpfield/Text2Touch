@@ -1,0 +1,59 @@
+[2025-09-19 08:37:41,775][root][INFO] - Workspace: /home/harry/Documents/tactile-eureka/text2touch/outputs/text2touch/2025-09-19_08-37-41
+[2025-09-19 08:37:41,775][root][INFO] - Project Root: /home/harry/Documents/tactile-eureka/text2touch
+[2025-09-19 08:37:41,775][root][INFO] - LLM Provider: openai
+[2025-09-19 08:37:41,775][root][INFO] - Using LLM: gpt-5-nano
+[2025-09-19 08:37:41,775][root][INFO] - Task: allegro_gaiting
+[2025-09-19 08:37:41,775][root][INFO] - env: allegro_gaiting
+[2025-09-19 08:37:41,775][root][INFO] - Task description: To imbue the agent with the ability to reposition and reorient objects to a target position and orientation by re-grasping or finger gaiting, where contacts with the object must be detached and re-positioned locally during manipulation.
+[2025-09-19 08:37:41,775][root][INFO] - Gravity Curriculum: True
+[2025-09-19 08:37:41,775][root][INFO] - Bonus Penalty: False
+[2025-09-19 08:37:41,776][root][INFO] - Modified Reward Signature: False
+[2025-09-19 08:37:41,776][root][INFO] - Using Checkpoint: False
+[2025-09-19 08:37:41,991][root][INFO] - got client
+[2025-09-19 08:37:41,992][root][INFO] - Iteration 0: Generating 2 samples with gpt-5-nano
+[2025-09-19 08:38:56,778][httpx][INFO] - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-09-19 08:38:56,790][root][INFO] - Iteration 0: Prompt Tokens: 4088, Completion Tokens: 49837, Total Tokens: 53925
+[2025-09-19 08:38:56,824][root][INFO] - Iteration 0: Processing Code Run 0
+[2025-09-19 08:39:05,069][root][INFO] - Iteration 0: Code Run 0 execution error!
+[2025-09-19 08:39:05,070][root][INFO] - Iteration 0: Processing Code Run 1
+[2025-09-19 08:39:12,810][root][INFO] - Iteration 0: Code Run 1 execution error!
+[2025-09-19 08:39:13,387][root][INFO] - All code generation failed! Repeat this iteration from the current message checkpoint!
+[2025-09-19 08:39:13,404][root][INFO] - got client
+[2025-09-19 08:39:13,404][root][INFO] - Iteration 1: Generating 2 samples with gpt-5-nano
+[2025-09-19 08:40:53,414][httpx][INFO] - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-09-19 08:40:53,415][root][INFO] - Iteration 1: Prompt Tokens: 4088, Completion Tokens: 51817, Total Tokens: 55905
+[2025-09-19 08:40:53,415][root][INFO] - Iteration 1: Processing Code Run 0
+[2025-09-19 08:41:00,630][root][INFO] - Iteration 1: Code Run 0 execution error!
+[2025-09-19 08:41:00,630][root][INFO] - Iteration 1: Processing Code Run 1
+[2025-09-19 08:41:14,850][root][INFO] - Iteration 1: Code Run 1 successfully training!
+[2025-09-19 11:12:36,845][root][INFO] - All code generation failed! Repeat this iteration from the current message checkpoint!
+[2025-09-19 11:12:36,861][root][INFO] - got client
+[2025-09-19 11:12:36,862][root][INFO] - Iteration 2: Generating 2 samples with gpt-5-nano
+[2025-09-19 11:15:32,969][httpx][INFO] - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-09-19 11:15:32,970][root][INFO] - Iteration 2: Prompt Tokens: 4088, Completion Tokens: 55612, Total Tokens: 59700
+[2025-09-19 11:15:32,970][root][INFO] - Iteration 2: Processing Code Run 0
+[2025-09-19 11:15:40,216][root][INFO] - Iteration 2: Code Run 0 execution error!
+[2025-09-19 11:15:40,216][root][INFO] - Iteration 2: Processing Code Run 1
+[2025-09-19 11:15:53,433][root][INFO] - Iteration 2: Code Run 1 successfully training!
+[2025-09-19 13:52:36,114][root][INFO] - All code generation failed! Repeat this iteration from the current message checkpoint!
+[2025-09-19 13:52:36,130][root][INFO] - got client
+[2025-09-19 13:52:36,131][root][INFO] - Iteration 3: Generating 2 samples with gpt-5-nano
+[2025-09-19 13:54:19,294][httpx][INFO] - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-09-19 13:54:19,295][root][INFO] - Iteration 3: Prompt Tokens: 4088, Completion Tokens: 50050, Total Tokens: 54138
+[2025-09-19 13:54:19,295][root][INFO] - Iteration 3: Processing Code Run 0
+[2025-09-19 13:54:33,023][root][INFO] - Iteration 3: Code Run 0 successfully training!
+[2025-09-19 13:54:33,023][root][INFO] - Iteration 3: Processing Code Run 1
+[2025-09-19 13:54:42,245][root][INFO] - Iteration 3: Code Run 1 execution error!
+[2025-09-19 16:34:12,898][root][INFO] - All code generation failed! Repeat this iteration from the current message checkpoint!
+[2025-09-19 16:34:12,921][root][INFO] - got client
+[2025-09-19 16:34:12,921][root][INFO] - Iteration 4: Generating 2 samples with gpt-5-nano
+[2025-09-19 16:44:13,532][openai._base_client][INFO] - Retrying request to /chat/completions in 0.454904 seconds
+[2025-09-19 16:48:44,888][httpx][INFO] - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-09-19 16:48:44,889][root][INFO] - Iteration 4: Prompt Tokens: 4088, Completion Tokens: 78508, Total Tokens: 82596
+[2025-09-19 16:48:44,890][root][INFO] - Iteration 4: Processing Code Run 0
+[2025-09-19 16:48:47,147][root][INFO] - Iteration 4: Code Run 0 execution error!
+[2025-09-19 16:48:47,147][root][INFO] - Iteration 4: Processing Code Run 1
+[2025-09-19 16:48:54,367][root][INFO] - Iteration 4: Code Run 1 execution error!
+[2025-09-19 16:48:55,102][root][INFO] - All code generation failed! Repeat this iteration from the current message checkpoint!
+[2025-09-19 16:48:55,102][root][INFO] - All iterations of code generation failed, aborting...
+[2025-09-19 16:48:55,102][root][INFO] - Please double check the output env_iter*_response*.txt files for repeating errors!

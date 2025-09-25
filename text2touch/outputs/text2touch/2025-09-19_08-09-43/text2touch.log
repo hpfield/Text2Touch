@@ -1,0 +1,11 @@
+[2025-09-19 08:09:43,134][root][INFO] - Workspace: /home/harry/Documents/tactile-eureka/eureka/outputs/text2touch/2025-09-19_08-09-43
+[2025-09-19 08:09:43,134][root][INFO] - Project Root: /home/harry/Documents/tactile-eureka/eureka
+[2025-09-19 08:09:43,134][root][INFO] - LLM Provider: openai
+[2025-09-19 08:09:43,134][root][INFO] - Using LLM: gpt-5-nano
+[2025-09-19 08:09:43,134][root][INFO] - Task: allegro_gaiting
+[2025-09-19 08:09:43,135][root][INFO] - env: allegro_gaiting
+[2025-09-19 08:09:43,135][root][INFO] - Task description: To imbue the agent with the ability to reposition and reorient objects to a target position and orientation by re-grasping or finger gaiting, where contacts with the object must be detached and re-positioned locally during manipulation.
+[2025-09-19 08:09:43,135][root][INFO] - Gravity Curriculum: True
+[2025-09-19 08:09:43,135][root][INFO] - Bonus Penalty: False
+[2025-09-19 08:09:43,135][root][INFO] - Modified Reward Signature: False
+[2025-09-19 08:09:43,136][root][INFO] - Using Checkpoint: False

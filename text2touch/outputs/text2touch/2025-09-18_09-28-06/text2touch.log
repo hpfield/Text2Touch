@@ -1,0 +1,61 @@
+[2025-09-18 09:28:06,090][root][INFO] - Workspace: /home/harry/Documents/tactile-eureka/eureka/outputs/text2touch/2025-09-18_09-28-06
+[2025-09-18 09:28:06,090][root][INFO] - Project Root: /home/harry/Documents/tactile-eureka/eureka
+[2025-09-18 09:28:06,090][root][INFO] - LLM Provider: openai
+[2025-09-18 09:28:06,090][root][INFO] - Using LLM: gpt-5-nano
+[2025-09-18 09:28:06,090][root][INFO] - Task: allegro_gaiting
+[2025-09-18 09:28:06,090][root][INFO] - env: allegro_gaiting
+[2025-09-18 09:28:06,090][root][INFO] - Task description: To imbue the agent with the ability to reposition and reorient objects to a target position and orientation by re-grasping or finger gaiting, where contacts with the object must be detached and re-positioned locally during manipulation.
+[2025-09-18 09:28:06,090][root][INFO] - Human Feedback: False
+[2025-09-18 09:28:06,090][root][INFO] - Force Improve: False
+[2025-09-18 09:28:06,090][root][INFO] - Gravity Curriculum: True
+[2025-09-18 09:28:06,090][root][INFO] - Bonus Penalty: False
+[2025-09-18 09:28:06,091][root][INFO] - Modified Reward Signature: False
+[2025-09-18 09:28:06,091][root][INFO] - Using Checkpoint: False
+[2025-09-18 09:28:06,145][root][INFO] - got client
+[2025-09-18 09:28:06,145][root][INFO] - Iteration <built-in function iter>: Generating 2 samples with gpt-5-nano
+[2025-09-18 09:31:38,774][httpx][INFO] - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-09-18 09:31:38,786][root][INFO] - Iteration 0: Prompt Tokens: 4088, Completion Tokens: 71847, Total Tokens: 75935
+[2025-09-18 09:31:38,786][root][INFO] - Iteration 0: Processing Code Run 0
+[2025-09-18 09:32:39,123][root][INFO] - Iteration 0: Code Run 0 timed out after 60 seconds.
+[2025-09-18 09:32:39,123][root][INFO] - Iteration 0: Processing Code Run 1
+[2025-09-18 09:33:39,468][root][INFO] - Iteration 0: Code Run 1 timed out after 60 seconds.
+[2025-09-18 09:33:39,469][root][INFO] - All code generation failed! Repeat this iteration from the current message checkpoint!
+[2025-09-18 09:33:39,485][root][INFO] - got client
+[2025-09-18 09:33:39,486][root][INFO] - Iteration <built-in function iter>: Generating 2 samples with gpt-5-nano
+[2025-09-18 09:37:19,889][httpx][INFO] - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-09-18 09:37:19,900][root][INFO] - Iteration 1: Prompt Tokens: 4088, Completion Tokens: 61722, Total Tokens: 65810
+[2025-09-18 09:37:19,900][root][INFO] - Iteration 1: Processing Code Run 0
+[2025-09-18 09:38:20,243][root][INFO] - Iteration 1: Code Run 0 timed out after 60 seconds.
+[2025-09-18 09:38:20,243][root][INFO] - Iteration 1: Processing Code Run 1
+[2025-09-18 09:39:20,582][root][INFO] - Iteration 1: Code Run 1 timed out after 60 seconds.
+[2025-09-18 09:39:20,583][root][INFO] - All code generation failed! Repeat this iteration from the current message checkpoint!
+[2025-09-18 09:39:20,599][root][INFO] - got client
+[2025-09-18 09:39:20,599][root][INFO] - Iteration <built-in function iter>: Generating 2 samples with gpt-5-nano
+[2025-09-18 09:41:22,464][httpx][INFO] - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-09-18 09:41:22,466][root][INFO] - Iteration 2: Prompt Tokens: 4088, Completion Tokens: 51210, Total Tokens: 55298
+[2025-09-18 09:41:22,466][root][INFO] - Iteration 2: Processing Code Run 0
+[2025-09-18 09:42:22,816][root][INFO] - Iteration 2: Code Run 0 timed out after 60 seconds.
+[2025-09-18 09:42:22,816][root][INFO] - Iteration 2: Processing Code Run 1
+[2025-09-18 09:43:23,163][root][INFO] - Iteration 2: Code Run 1 timed out after 60 seconds.
+[2025-09-18 09:43:23,164][root][INFO] - All code generation failed! Repeat this iteration from the current message checkpoint!
+[2025-09-18 09:43:23,181][root][INFO] - got client
+[2025-09-18 09:43:23,182][root][INFO] - Iteration <built-in function iter>: Generating 2 samples with gpt-5-nano
+[2025-09-18 09:53:23,682][openai._base_client][INFO] - Retrying request to /chat/completions in 0.456858 seconds
+[2025-09-18 09:58:40,816][httpx][INFO] - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-09-18 09:58:40,818][root][INFO] - Iteration 3: Prompt Tokens: 4088, Completion Tokens: 51630, Total Tokens: 55718
+[2025-09-18 09:58:40,818][root][INFO] - Iteration 3: Processing Code Run 0
+[2025-09-18 09:59:41,160][root][INFO] - Iteration 3: Code Run 0 timed out after 60 seconds.
+[2025-09-18 09:59:41,160][root][INFO] - Iteration 3: Processing Code Run 1
+[2025-09-18 10:00:41,489][root][INFO] - Iteration 3: Code Run 1 timed out after 60 seconds.
+[2025-09-18 10:00:41,490][root][INFO] - All code generation failed! Repeat this iteration from the current message checkpoint!
+[2025-09-18 10:00:41,506][root][INFO] - got client
+[2025-09-18 10:00:41,506][root][INFO] - Iteration <built-in function iter>: Generating 2 samples with gpt-5-nano
+[2025-09-18 10:03:22,831][httpx][INFO] - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-09-18 10:03:22,833][root][INFO] - Iteration 4: Prompt Tokens: 4088, Completion Tokens: 52740, Total Tokens: 56828
+[2025-09-18 10:03:22,833][root][INFO] - Iteration 4: Processing Code Run 0
+[2025-09-18 10:04:23,169][root][INFO] - Iteration 4: Code Run 0 timed out after 60 seconds.
+[2025-09-18 10:04:23,170][root][INFO] - Iteration 4: Processing Code Run 1
+[2025-09-18 10:05:23,512][root][INFO] - Iteration 4: Code Run 1 timed out after 60 seconds.
+[2025-09-18 10:05:23,513][root][INFO] - All code generation failed! Repeat this iteration from the current message checkpoint!
+[2025-09-18 10:05:23,513][root][INFO] - All iterations of code generation failed, aborting...
+[2025-09-18 10:05:23,513][root][INFO] - Please double check the output env_iter*_response*.txt files for repeating errors!

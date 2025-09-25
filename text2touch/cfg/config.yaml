@@ -1,0 +1,53 @@
+defaults:
+  - _self_
+  - env: allegro_gaiting
+  - override hydra/launcher: local
+  - override hydra/output: local
+
+hydra:
+  job:
+    chdir: True
+
+# LLM parameters
+provider: openai # openai, anthropic, groq, deepseek, mistral, meta, deepinfra, deepseek-api
+model: gpt-5-nano # gpt models, claude-3-5-sonnet-20240620, llama3-70b-8192, gpt-4o, gpt-4o-2024-05-13, deepseek-r1:32b, mistral-large-latest, deepseek-reasoner
+api_key: 'key goes here' # OpenAI
+temperature: 1.0 # 1.0 for most models, 0.5-0.7 for R1
+suffix: GPT  # suffix for generated files (indicates LLM model)
+
+# Reward Generation parameters
+iteration: 5 # how many iterations of Generation to run
+sample: 2 # number of Reward samples to generate per iteration
+max_iterations: 150000000 # 40000000 # RL Policy training iterations (decrease this to make the feedback loop faster)
+num_envs: 1024 # 4096
+minibatch_size: 4096 # 32768
+capture_video: False # whether to capture policy rollout videos
+metric: max # max or mean - whether to choose the best reward fn based on the max success rate or the mean success rate
+
+# Weights and Biases
+use_wandb: False # whether to use wandb for logging
+wandb_username: "interactive-ai" # wandb username if logging with wandb
+wandb_project: "text2touch" # wandb project if logging with wandb
+
+# Human reward
+human_reward: False
+
+bonus_penalty: False
+
+modified_reward_signature: False
+
+# Continue from checkpoint
+checkpoint:
+  use: False
+  file: '/path/to/model/file' # For use with fixed reward curriculum
+  logdir: '/path/to/specific/run' # Use if finished run 
+  reward_file: 'logdir/env_iter{iter}_response{response}_rewardonly.py' # Use if continuing from previous run
+  human_feedback: ''
+  max_success: 0.91
+
+# Gravity Curriculum
+gravity: True
+
+# Gemini requires python=3.10 conda env to be activated programmatically using path
+gemini_python_path: /path/to//miniforge3/envs/gemini/bin/python # similar to this
+gemini_subprocess_path: /path/to/gemini_subprocess.py # file in this repo

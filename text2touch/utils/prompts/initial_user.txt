@@ -1,0 +1,5 @@
+The Python environment is {task_obs_code_string}. Write a reward function for the following task: {task_description}. 
+Here is a reward function written by a human expert for reference. Your task will be to improve upon the techniques applied in this example to create a better and more efficient reward function.
+{fitness_function}
+
+Remember, you MUST only return 2 items, the reward and a dictionary of reward components.

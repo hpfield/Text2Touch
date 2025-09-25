@@ -1,0 +1,221 @@
+asymmetric_obs: false
+domain_randomization:
+  dr_params:
+    actions:
+      distribution: gaussian
+      operation: additive
+      range:
+      - 0.0
+      - 0.01
+      range_correlated:
+      - 0
+      - 0.005
+    actor_params:
+      hand:
+        dof_properties:
+          damping:
+            distribution: loguniform
+            operation: scaling
+            range:
+            - 0.3
+            - 3.0
+          lower:
+            distribution: gaussian
+            operation: additive
+            range:
+            - 0
+            - 0.01
+          stiffness:
+            distribution: loguniform
+            operation: scaling
+            range:
+            - 0.75
+            - 1.5
+          upper:
+            distribution: gaussian
+            operation: additive
+            range:
+            - 0
+            - 0.01
+        rigid_body_properties:
+          mass:
+            distribution: uniform
+            operation: scaling
+            range:
+            - 0.5
+            - 1.5
+            setup_only: true
+        rigid_shape_properties:
+          friction:
+            distribution: uniform
+            num_buckets: 250
+            operation: scaling
+            range:
+            - 0.75
+            - 1.25
+      object:
+        color: false
+        rigid_body_properties:
+          mass:
+            distribution: uniform
+            operation: scaling
+            range:
+            - 0.75
+            - 1.25
+            setup_only: true
+        rigid_shape_properties:
+          friction:
+            distribution: uniform
+            num_buckets: 250
+            operation: scaling
+            range:
+            - 0.75
+            - 1.25
+    frequency: 1000
+    observations:
+      distribution: gaussian
+      operation: additive
+      range:
+      - 0
+      - 0.002
+      range_correlated:
+      - 0
+      - 0.0
+    sim_params:
+      gravity:
+        distribution: gaussian
+        operation: additive
+        range:
+        - 0
+        - 0.4
+  randomize: false
+enabled_obs:
+  active_quat: true
+  bool_tip_contacts: true
+  fingertip_orn: true
+  fingertip_pos: true
+  ft_sensor_contact_forces: false
+  ft_sensor_contact_torques: false
+  goal_kps: true
+  goal_orn: true
+  goal_pos: true
+  joint_eff: false
+  joint_pos: true
+  joint_vel: false
+  latest_action: true
+  net_tip_contact_forces: true
+  object_angvel: false
+  object_kps: true
+  object_linvel: false
+  object_orn: true
+  object_pos: true
+  pivot_axel_pos: false
+  pivot_axel_vec: true
+  prev_action: true
+  target_joint_pos: true
+  tip_contact_force_mags: false
+  tip_contact_normals: false
+  tip_contact_positions: false
+enabled_states:
+  active_quat: true
+  bool_tip_contacts: true
+  fingertip_orn: true
+  fingertip_pos: true
+  ft_sensor_contact_forces: false
+  ft_sensor_contact_torques: false
+  goal_kps: true
+  goal_orn: true
+  goal_pos: true
+  joint_eff: false
+  joint_pos: true
+  joint_vel: false
+  latest_action: true
+  net_tip_contact_forces: true
+  object_angvel: false
+  object_kps: true
+  object_linvel: false
+  object_orn: true
+  object_pos: true
+  pivot_axel_pos: false
+  pivot_axel_vec: true
+  prev_action: true
+  target_joint_pos: true
+  tip_contact_force_mags: false
+  tip_contact_normals: false
+  tip_contact_positions: false
+env:
+  actions_ema: 0.75
+  actions_scale: 1.0
+  av_clip_max: 0.5
+  av_clip_min: -0.5
+  av_factor: 0.01
+  clip_actions: 1.0
+  clip_observations: 5.0
+  command_mode: position
+  contact_sensor_modality: default
+  control_frequency_inv: 3
+  default_pivot_axel:
+  - 0.0
+  - 0.0
+  - 1.0
+  drop_obj_penalty: 0.0
+  enable_debug_vis: true
+  enable_dof_force_sensors: true
+  env_name: smg_gaitingGPT
+  env_spacing: 0.5
+  episode_length: 200
+  fall_reset_dist: 0.05
+  kp_lgsk_eps: 2.0
+  kp_lgsk_scale: 50.0
+  lambda_av: 0.0
+  lambda_axis_cos_dist: 0.0
+  lambda_com_dist: 0.0
+  lambda_kp: 1.0
+  lambda_linvel_penalty: 0.0
+  lambda_pose_penalty: 0.2
+  lambda_rot: 0.0
+  lambda_torque_penalty: 0.0
+  lambda_work_penalty: 0.0
+  lamda_bad_contact: 0.3
+  lamda_good_contact: 0.0
+  numEnvs: ${resolve_default:512,${...num_envs}}
+  num_envs: ${resolve_default:512,${...num_envs}}
+  obj_name: sphere
+  reach_goal_bonus: 10.0
+  require_contact: false
+  rot_eps: 0.0
+  rotateIncrementDegrees: 30
+  success_tolerance: 0.015
+  use_sim_pd_control: true
+name: SMGGaitingGPT
+normalize_obs: false
+physics_engine: ${..physics_engine}
+rand_params:
+  rand_hand_joints: true
+  rand_obj_init_orn: false
+  rand_obj_scale: false
+  rand_pivot_axel: none
+  rand_pivot_pos: false
+  randomize: true
+sim:
+  dt: 0.016667
+  gravity:
+  - 0.0
+  - 0.0
+  - -9.81
+  physx:
+    bounce_threshold_velocity: 0.2
+    contact_collection: 1
+    contact_offset: 0.002
+    default_buffer_size_multiplier: 5.0
+    max_depenetration_velocity: 1000.0
+    max_gpu_contact_pairs: 8388608
+    num_position_iterations: 4
+    num_threads: ${....num_threads}
+    num_velocity_iterations: 0
+    rest_offset: 0.0
+    solver_type: ${....solver_type}
+    use_gpu: ${contains:"cuda",${....sim_device}}
+  substeps: 1
+  up_axis: z
+  use_gpu_pipeline: ${eq:${...pipeline},"gpu"}

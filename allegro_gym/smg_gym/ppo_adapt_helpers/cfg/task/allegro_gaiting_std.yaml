@@ -1,0 +1,414 @@
+#! To be run with Max's training script from training_scripts.sh
+
+name: allegro_gaiting
+physics_engine: ${..physics_engine}
+on_evaluation: false
+env:
+  env_name: allegro_gaiting
+  num_envs: ${resolve_default:8192,${...num_envs}}
+  env_spacing: 0.5
+  enable_debug_vis: true
+  use_obj_urdf: false
+  obj_urdf: cylinder
+  obj_name: capsule
+  obj_dim: ''
+  hand_name: allegro_digitac_v2_inw_90_45_90.urdf
+  use_cached_grasps: true
+  cached_grasp_name: rand_gravity_pos_inw
+  max_cached_grasp_size: 10000
+  rotateIncrementDegrees: 30
+  default_pivot_axel:
+  - 0.0
+  - 0.0
+  - 1.0
+  max_iterations: 2000000000
+  align_pivot_with_symmetry: false
+  clip_observations: 5.0
+  clip_actions: 1.0
+  enable_dof_force_sensors: true
+  contact_sensor_modality: default
+  contact_pose_range_sim: 50
+  contact_pose_range_real: 30
+  contact_force_mag_range_sim: 5.0
+  contact_force_mag_range_real: 3.0
+  enable_vision_camera: false
+  vision_modality: rgb
+  camera_img_height: 256
+  camera_img_width: 256
+  actions_scale: 0.01745
+  actions_ema: 0.75
+  control_frequency_inv: 3
+  use_sim_pd_control: true
+  command_mode: position
+  use_cached_control_param: true
+  control_param_path: sim_pd_control_sim_param_thumb
+  episode_length: 600
+  fall_reset_dist: 0.1
+  axis_deviat_reset_dist: 0.785
+  success_tolerance: 0.015
+  av_factor: 0.01
+  reach_goal_bonus: 10.0
+  early_reset_penalty: 50.0
+  require_contact: false
+  require_n_bad_contacts: false
+  lamda_good_contact: 0.1
+  lamda_bad_contact: 0.2
+  lambda_tip_obj_dist: 0.0
+  lambda_contact_normal_penalty: 0.0
+  lambda_contact_normal_rew: 0.0
+  lambda_tip_force_penalty: 0.0
+  lambda_com_dist: 0.0
+  lambda_linvel_penalty: 0.0
+  lambda_axis_cos_dist: 0.0
+  lambda_pose_penalty: 0.5
+  lambda_torque_penalty: 0.01
+  lambda_work_penalty: 0.05
+  lambda_rot: 0.0
+  rot_eps: 0.0
+  lambda_delta_rot: 5.0
+  delta_rot_clip_min: -0.025
+  delta_rot_clip_max: 0.025
+  lambda_av: 0.0
+  av_clip_min: -0.5
+  av_clip_max: 0.5
+  lambda_av_penalty: 0.5
+  desired_max_av: 0.6
+  desired_min_av: 0.0
+  lambda_kp: 1.0
+  kp_lgsk_scale: 50.0
+  kp_lgsk_eps: 2.0
+rand_params:
+  randomize: true
+  randomize_param_freq: 1000
+  rand_hand_orn: true
+  rand_hand_joints: false
+  rand_joint_noise: 0.03
+  rand_obj_init_pos: false
+  rand_obj_init_orn: false
+  rand_obj_dim: true
+  rand_obj_set_name: 90_45_90_10k
+  use_dim_list: true
+  rand_obj_scale: false
+  rand_obj_scale_list:
+  - 0.8
+  - 1.0
+  - 1.2
+  use_scale_list: false
+  rand_obj_urdf: false
+  obj_urdf_list:
+  - cylinder
+  - icosahedron
+  - ellipsoid
+  - hexagonal_prism
+  - torus
+  - ovaloid
+  - alarm_clock
+  - train
+  - elephant
+  - rubber_duck
+  - stanford_bunny
+  - camera
+  rand_obj_mass: true
+  rand_obj_com: true
+  rand_pivot_pos: false
+  rand_pivot_axel: full_rand
+  rand_pivot_axel_limit: 1.0
+  rand_gravity: false
+  rand_gravity_freq: 500000
+  rand_forces: false
+  force_obj_mass_scale: 1.0
+  hand_gravity_forces: false
+  rand_disturbances: true
+  disturbance_force_scale: 2.0
+  disturbance_force_prob: 0.25
+  disturbance_force_decay: 0.99
+  rand_pd_gain_noise: true
+  p_gain_noise: 0.1
+  d_gain_noise: 0.1
+  contact_force_ema: 0.5
+  rand_contact_pose_noise: 0.01745
+  rand_fingertip_pos_noise: 0.005
+  rand_fingertip_orn_noise: 0.01
+  rand_actions_noise: false
+  rand_actions_noise_scale: 0.01
+curriculum:
+  eval_num: 10000
+  reward_curriculum:
+    active: true
+    min_success_update: 1.0
+    max_success_update: 2.0
+  gravity_curriculum:
+    active: true
+    update_freq: 1
+    min_success_update: 1.0
+    max_success_update: 2.0
+sim:
+  dt: 0.033333
+  substeps: 2
+  up_axis: z
+  use_gpu_pipeline: ${eq:${...pipeline},"gpu"}
+  gravity:
+  - 0.0
+  - 0.0
+  - -9.81
+  physx:
+    num_threads: ${....num_threads}
+    solver_type: ${....solver_type}
+    use_gpu: ${contains:"cuda",${....sim_device}}
+    num_position_iterations: 8
+    num_velocity_iterations: 0
+    max_gpu_contact_pairs: 8388608
+    contact_offset: 0.002
+    rest_offset: 0.0
+    bounce_threshold_velocity: 0.2
+    max_depenetration_velocity: 1000.0
+    default_buffer_size_multiplier: 5.0
+    contact_collection: 2
+normalize_obs: false
+asymmetric_obs: false
+priv_obs: true
+history_obs: false
+enabled_obs:
+  n_timesteps: 1
+  joint_pos: true
+  joint_vel: false
+  joint_eff: false
+  fingertip_pos: false
+  fingertip_orn: false
+  latest_action: false
+  prev_action: true
+  target_joint_pos: true
+  hand_orn: false
+  bool_tip_contacts: true
+  net_tip_contact_forces: false
+  net_tip_contact_force_mags: false
+  ft_sensor_contact_forces: false
+  ft_sensor_contact_torques: false
+  tip_contact_positions: false
+  tip_contact_normals: false
+  tip_contact_force_mags: false
+  tip_contact_pose: false
+  tip_contact_pose_low_dim: false
+  tip_contact_pose_bins: false
+  object_pos: false
+  object_orn: false
+  object_kps: false
+  object_linvel: false
+  object_angvel: false
+  object_forces: false
+  object_masses: false
+  object_dims: false
+  object_scales: false
+  object_com: false
+  goal_pos: false
+  goal_orn: false
+  goal_kps: false
+  active_quat: false
+  pivot_axel_vec: true
+  pivot_axel_pos: false
+  desired_sym_pivot_axel: false
+enabled_states:
+  joint_pos: true
+  joint_vel: true
+  joint_eff: true
+  fingertip_pos: true
+  fingertip_orn: true
+  latest_action: true
+  prev_action: false
+  target_joint_pos: false
+  hand_orn: false
+  bool_tip_contacts: true
+  net_tip_contact_forces: true
+  net_tip_contact_force_mags: true
+  ft_sensor_contact_forces: false
+  ft_sensor_contact_torques: false
+  tip_contact_positions: false
+  tip_contact_normals: false
+  tip_contact_force_mags: false
+  tip_contact_pose: true
+  tip_contact_pose_low_dim: false
+  tip_contact_pose_bins: false
+  object_pos: true
+  object_orn: true
+  object_kps: false
+  object_linvel: false
+  object_angvel: false
+  object_forces: false
+  object_masses: false
+  object_dims: false
+  object_scales: false
+  object_com: false
+  goal_pos: false
+  goal_orn: false
+  goal_kps: false
+  active_quat: false
+  pivot_axel_vec: false
+  pivot_axel_pos: false
+  desired_sym_pivot_axel: false
+enabled_priv_obs:
+  joint_pos: false
+  joint_vel: false
+  joint_eff: false
+  fingertip_pos: false
+  fingertip_orn: false
+  latest_action: false
+  prev_action: false
+  target_joint_pos: false
+  hand_orn: true
+  bool_tip_contacts: false
+  net_tip_contact_forces: false
+  net_tip_contact_force_mags: false
+  ft_sensor_contact_forces: false
+  ft_sensor_contact_torques: false
+  tip_contact_positions: false
+  tip_contact_normals: false
+  tip_contact_force_mags: false
+  tip_contact_pose: false
+  tip_contact_pose_low_dim: false
+  tip_contact_pose_bins: false
+  object_pos: true
+  object_orn: true
+  object_kps: false
+  object_linvel: false
+  object_angvel: true
+  object_forces: false
+  object_masses: true
+  object_dims: true
+  object_scales: false
+  object_com: true
+  goal_pos: false
+  goal_orn: true
+  goal_kps: false
+  active_quat: false
+  pivot_axel_vec: false
+  pivot_axel_pos: false
+  desired_sym_pivot_axel: false
+enabled_history_obs:
+  history_obs_len: 30
+  joint_pos: true
+  joint_vel: false
+  joint_eff: false
+  fingertip_pos: false
+  fingertip_orn: false
+  latest_action: false
+  prev_action: true
+  target_joint_pos: true
+  hand_orn: false
+  bool_tip_contacts: true
+  net_tip_contact_forces: false
+  net_tip_contact_force_mags: true
+  ft_sensor_contact_forces: false
+  ft_sensor_contact_torques: false
+  tip_contact_positions: false
+  tip_contact_normals: false
+  tip_contact_force_mags: false
+  tip_contact_pose: true
+  tip_contact_pose_low_dim: false
+  tip_contact_pose_bins: false
+  object_pos: false
+  object_orn: false
+  object_kps: false
+  object_linvel: false
+  object_angvel: false
+  object_forces: false
+  object_masses: false
+  object_dims: false
+  object_scales: false
+  object_com: false
+  goal_pos: false
+  goal_orn: false
+  goal_kps: false
+  active_quat: false
+  pivot_axel_vec: true
+  pivot_axel_pos: false
+  desired_sym_pivot_axel: false
+domain_randomization:
+  randomize: false
+  dr_params:
+    frequency: 1000
+    observations:
+      range:
+      - 0
+      - 0.002
+      range_correlated:
+      - 0
+      - 0.0
+      operation: additive
+      distribution: gaussian
+    actions:
+      range:
+      - 0.0
+      - 0.01
+      range_correlated:
+      - 0
+      - 0.005
+      operation: additive
+      distribution: gaussian
+    sim_params:
+      gravity:
+        range:
+        - 0
+        - 0.4
+        operation: additive
+        distribution: gaussian
+    actor_params:
+      hand:
+        dof_properties:
+          damping:
+            range:
+            - 0.3
+            - 3.0
+            operation: scaling
+            distribution: loguniform
+          stiffness:
+            range:
+            - 0.75
+            - 1.5
+            operation: scaling
+            distribution: loguniform
+          lower:
+            range:
+            - 0
+            - 0.01
+            operation: additive
+            distribution: gaussian
+          upper:
+            range:
+            - 0
+            - 0.01
+            operation: additive
+            distribution: gaussian
+        rigid_body_properties:
+          mass:
+            range:
+            - 0.5
+            - 1.5
+            operation: scaling
+            distribution: uniform
+            setup_only: true
+        rigid_shape_properties:
+          friction:
+            num_buckets: 250
+            range:
+            - 0.75
+            - 1.25
+            operation: scaling
+            distribution: uniform
+      object:
+        color: false
+        rigid_body_properties:
+          mass:
+            range:
+            - 0.75
+            - 1.25
+            operation: scaling
+            distribution: uniform
+            setup_only: true
+        rigid_shape_properties:
+          friction:
+            num_buckets: 250
+            range:
+            - 0.75
+            - 1.25
+            operation: scaling
+            distribution: uniform

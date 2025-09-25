@@ -1,0 +1,46 @@
+seed: ${..seed}
+algo: PPO
+network:
+  mlp:
+    units:
+    - 512
+    - 256
+    - 128
+  priv_mlp:
+    units:
+    - 256
+    - 128
+    - 64
+load_path: ${..checkpoint}
+ppo:
+  output_name: rand_axis/tune_real_5/saved_param_cma_pd_noise
+  normalize_input: true
+  normalize_value: true
+  value_bootstrap: true
+  num_actors: ${...task.env.num_envs}
+  reward_scale: 0.01
+  normalize_advantage: true
+  gamma: 0.99
+  tau: 0.95
+  learning_rate: 0.005
+  kl_threshold: 0.02
+  horizon_length: 8
+  minibatch_size: 32768
+  mini_epochs: 5
+  seq_length: 4
+  clip_value: true
+  critic_coef: 4
+  entropy_coef: 0.0
+  e_clip: 0.2
+  bounds_loss_coef: 0.0001
+  truncate_grads: true
+  grad_norm: 1.0
+  save_best_after: 0
+  save_frequency: 500
+  max_agent_steps: ${resolve_default:200000000,${...max_iterations}}
+  priv_info: true
+  priv_info_embed_dim: 64
+  proprio_adapt: false
+  trainable_modules: prioprio_adapt
+  write_stats: true
+  use_proprio_hist_teacher: false

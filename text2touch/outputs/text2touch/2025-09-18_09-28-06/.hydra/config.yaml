@@ -1,0 +1,66 @@
+provider: openai
+model: gpt-5-nano
+api_key: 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
+temperature: 1.0
+suffix: GPT
+iteration: 5
+sample: 2
+max_iterations: 150000000
+num_envs: 1024
+minibatch_size: 4096
+num_eval: 0
+eval_iterations: 50000000
+capture_video: false
+metric: max
+use_wandb: false
+wandb_username: interactive-ai
+wandb_project: tactile-eureka
+force_improve: false
+human_reward: false
+human_feedback: false
+bonus_penalty: false
+modified_reward_signature: false
+checkpoint:
+  use: false
+  file: null
+  logdir: /home/rz20505/Documents/tactile-eureka/eureka/outputs/eureka/2024-08-10_10-36-31
+  reward_file: /home/rz20505/Documents/tactile-eureka/eureka/outputs/eureka/2024-08-11_10-19-05/env_iter0_response0_rewardonly.py
+  human_feedback: ''
+  max_success: 0.91
+gravity: true
+reward_curriculum: false
+design_curriculum: false
+fixed_reward:
+  use: true
+  path: /outputs/eureka/2024-08-06_11-13-41/env_iter3_response0_rewardonly.py
+  checkpoint: /home/rz20505/Documents/tactile-eureka/allegro_gym/smg_gym/ppo_adapt_helpers/runs/allegro_gaitingGPT_10-24-10-04-50/stage1_nn/best.pth
+gemini_python_path: /user/work/rz20505/miniforge3/envs/gemini/bin/python
+gemini_subprocess_path: /user/work/rz20505/tactile-eureka/eureka/gemini_subprocess.py
+env:
+  task: allegro_gaiting
+  env_name: allegro_gaiting
+  description: To imbue the agent with the ability to reposition and reorient objects
+    to a target position and orientation by re-grasping or finger gaiting, where contacts
+    with the object must be detached and re-positioned locally during manipulation.
+  phases: The agent starts an episode with an object within it's grasp. From here,
+    the agent must maintain stable grasp of the object. Holding a stable grasp, the
+    agent must rotate the object about the desired pivot axel. While continuously
+    rotating the object, the agent must alternate finger contact to facilitate reorientation
+    of fingers relative to the object. By reorienting the fingers to facilitate continuous
+    rotation while holding a stable grasp, the agent completes the task.
+  success: The task is broken down into auxiliary goals, where the object needs to
+    be partially rotated about the target pivot axel to trigger a goal-reset. This
+    goal reset shifts the goal to be another partial rotation. This continues until
+    the episode terminates. Meeting the goal is calcualted by moving object keypoints
+    within a distance threshold to the goal.
+  failure: If the agent moves too far away from the desired pivot axel or is dropped,
+    the episode is considered a failure and the env is reset.
+  current: The reward function currently achieves a somewhat stable grasp and partial
+    object rotations. This is hampered by a lack of ability to effectively reorient
+    fingers about the object, and in stead trapping itself in a state where the fingers
+    are twisted around the object or a single finger floats in space.
+  bottleneck: With the current reward function alone, the agent seems unable to effectively
+    reorient the fingers about the object. It seems as though the ability to partially
+    twist the object is getting the agent stuck in a local optima where the fingers
+    can no longer be reoriented effectively without partially orienting the object
+    in the wrong direction.

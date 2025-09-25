@@ -1,0 +1,83 @@
+params:
+  algo:
+    name: a2c_continuous
+  config:
+    bounds_loss_coef: 0.0001
+    clip_value: true
+    critic_coef: 4
+    e_clip: 0.2
+    entropy_coef: 0.0
+    env_name: rlgpu
+    full_experiment_name: ${.name}
+    gamma: 0.99
+    grad_norm: 1.0
+    horizon_length: 8
+    kl_threshold: 0.02
+    learning_rate: 5e-3
+    lr_schedule: adaptive
+    max_epochs: ${resolve_default:200000000,${....max_iterations}}
+    mini_epochs: 5
+    minibatch_size: 32768
+    mixed_precision: false
+    multi_gpu: false
+    name: allegro_gaiting
+    normalize_advantage: true
+    normalize_input: true
+    normalize_value: true
+    num_actors: ${....task.env.num_envs}
+    output_name: debug
+    ppo: true
+    print_stats: true
+    priv_info: true
+    priv_info_embed_dim: 8
+    progress_bar: true
+    proprio_adapt: false
+    reward_shaper:
+      scale_value: 0.01
+    save_best_after: 100
+    save_frequency: 250
+    schedule_type: standard
+    seq_length: 4
+    tau: 0.95
+    trainable_modules: prioprio_adapt
+    truncate_grads: true
+    use_diagnostics: true
+    value_bootstrap: true
+    write_stats: true
+  load_path: ${...checkpoint}
+  model:
+    name: continuous_a2c_logstd
+  network:
+    mlp:
+      activation: elu
+      d2rl: false
+      initializer:
+        name: default
+      regularizer:
+        name: None
+      units:
+      - 512
+      - 256
+      - 128
+    name: actor_critic
+    priv_mlp:
+      units:
+      - 256
+      - 128
+      - 8
+    separate: false
+    space:
+      continuous:
+        fixed_sigma: true
+        mu_activation: None
+        mu_init:
+          name: default
+        sigma_activation: None
+        sigma_init:
+          name: const_initializer
+          val: 0
+  player:
+    deterministic: true
+    games_num: 100000
+    print_stats: true
+  seed: ${...seed}

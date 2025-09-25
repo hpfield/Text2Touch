@@ -1,0 +1,127 @@
+Importing module 'gym_38' (/home/harry/Documents/tactile-eureka/isaacgym/python/isaacgym/_bindings/linux-x86_64/gym_38.so)
+Setting GYM_USD_PLUG_INFO_PATH to /home/harry/Documents/tactile-eureka/isaacgym/python/isaacgym/_bindings/linux-x86_64/usd/plugInfo.json
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+/home/harry/miniconda3/envs/eureka/lib/python3.8/site-packages/torch/utils/cpp_extension.py:25: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html
+  from pkg_resources import packaging  # type: ignore[attr-defined]
+/home/harry/miniconda3/envs/eureka/lib/python3.8/site-packages/pkg_resources/__init__.py:3154: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('mpl_toolkits')`.
+Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+  declare_namespace(pkg)
+/home/harry/miniconda3/envs/eureka/lib/python3.8/site-packages/pkg_resources/__init__.py:3154: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('google')`.
+Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+  declare_namespace(pkg)
+PyTorch version 2.0.0+cu117
+Device count 1
+/home/harry/Documents/tactile-eureka/isaacgym/python/isaacgym/_bindings/src/gymtorch
+Using /home/harry/.cache/torch_extensions/py38_cu117 as PyTorch extensions root...
+Emitting ninja build file /home/harry/.cache/torch_extensions/py38_cu117/gymtorch/build.ninja...
+Building extension module gymtorch...
+Allowing ninja to set a default number of workers... (overridable by setting the environment variable MAX_JOBS=N)
+ninja: no work to do.
+Loading extension module gymtorch...
+/home/harry/Documents/tactile-eureka/isaacgym/python/isaacgym/torch_utils.py:135: DeprecationWarning: `np.float` is a deprecated alias for the builtin `float`. To silence this warning, use `float` by itself. Doing this will not modify any behavior and is safe. If you specifically wanted the numpy scalar type, use `np.float64` here.
+Deprecated in NumPy 1.20; for more details and guidance: https://numpy.org/devdocs/release/1.20.0-notes.html#deprecations
+  def get_axis_params(value, axis_idx, x_value=0., dtype=np.float, n_dims=3):
+/home/harry/Documents/tactile-eureka/text2touch/../allegro_gym/smg_gym/ppo_adapt_helpers/train.py:53: UserWarning: 
+The version_base parameter is not specified.
+Please specify a compatability version level, or None.
+Will assume defaults for version 1.1
+  @hydra.main(config_name='config', config_path='./cfg')
+/home/harry/miniconda3/envs/eureka/lib/python3.8/site-packages/hydra/_internal/defaults_list.py:251: UserWarning: In 'config': Defaults list is missing `_self_`. See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/default_composition_order for more information
+  warnings.warn(msg, UserWarning)
+/home/harry/miniconda3/envs/eureka/lib/python3.8/site-packages/hydra/_internal/defaults_list.py:415: UserWarning: In config: Invalid overriding of hydra/job_logging:
+Default list overrides requires 'override' keyword.
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/defaults_list_override for more information.
+
+  deprecation_warning(msg)
+/home/harry/miniconda3/envs/eureka/lib/python3.8/site-packages/hydra/_internal/hydra.py:119: UserWarning: Future Hydra versions will no longer change working directory at job runtime by default.
+See https://hydra.cc/docs/1.2/upgrades/1.1_to_1.2/changes_to_job_working_dir/ for more information.
+  ret = run_job(
+Starting
+Setting seed: 42
+Start Building the Environment
+/home/harry/miniconda3/envs/eureka/lib/python3.8/site-packages/gym/spaces/box.py:84: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  logger.warn(f"Box bound precision lowered by casting to {self.dtype}")
+Not connected to PVD
++++ Using GPU PhysX
+Physics Engine: PhysX
+Physics Device: cuda:0
+GPU Pipeline: enabled
+Loading control param from  /home/harry/Documents/tactile-eureka/allegro_gym/smg_gym/tasks/../saved_control_param/sim_pd_control_sim_param_thumb
+Loading grasps for a capsule dim list from set 90_45_90_10k:  [[0.027, 0.001], [0.027, 0.003], [0.027, 0.005], [0.027, 0.007], [0.027, 0.009], [0.029, 0.001], [0.029, 0.003], [0.029, 0.005], [0.029, 0.007], [0.029, 0.009], [0.031, 0.001], [0.031, 0.003], [0.031, 0.005], [0.031, 0.007], [0.031, 0.009]]
+Loading grasps for a box dim list from set 90_45_90_10k:  [[0.045, 0.045], [0.045, 0.05], [0.045, 0.055], [0.05, 0.05], [0.05, 0.055], [0.055, 0.055]]
+Number of loaded grasps for each object dim:  10000
+/home/harry/Documents/tactile-eureka/isaacgym/python/isaacgym/torch_utils.py:16: UserWarning: Creating a tensor from a list of numpy.ndarrays is extremely slow. Please consider converting the list to a single numpy.ndarray with numpy.array() before converting to a tensor. (Triggered internally at ../torch/csrc/utils/tensor_new.cpp:245.)
+  return torch.tensor(x, dtype=dtype, device=device, requires_grad=requires_grad)
+
+Domain Randomization: False
+actions {'distribution': 'gaussian', 'operation': 'additive', 'range': [0.0, 0.01], 'range_correlated': [0, 0.005]}
+actor_params {'hand': {'dof_properties': {'damping': {'distribution': 'loguniform', 'operation': 'scaling', 'range': [0.3, 3.0]}, 'lower': {'distribution': 'gaussian', 'operation': 'additive', 'range': [0, 0.01]}, 'stiffness': {'distribution': 'loguniform', 'operation': 'scaling', 'range': [0.75, 1.5]}, 'upper': {'distribution': 'gaussian', 'operation': 'additive', 'range': [0, 0.01]}}, 'rigid_body_properties': {'mass': {'distribution': 'uniform', 'operation': 'scaling', 'range': [0.5, 1.5], 'setup_only': True}}, 'rigid_shape_properties': {'friction': {'distribution': 'uniform', 'num_buckets': 250, 'operation': 'scaling', 'range': [0.75, 1.25]}}}, 'object': {'color': False, 'rigid_body_properties': {'mass': {'distribution': 'uniform', 'operation': 'scaling', 'range': [0.75, 1.25], 'setup_only': True}}, 'rigid_shape_properties': {'friction': {'distribution': 'uniform', 'num_buckets': 250, 'operation': 'scaling', 'range': [0.75, 1.25]}}}}
+frequency 1000
+observations {'distribution': 'gaussian', 'operation': 'additive', 'range': [0, 0.002], 'range_correlated': [0, 0.0]}
+sim_params {'gravity': {'distribution': 'gaussian', 'operation': 'additive', 'range': [0, 0.4]}}
+
+Network Directory: /home/harry/Documents/tactile-eureka/text2touch/outputs/text2touch/2025-09-19_08-37-41/runs/allegro_gaitingGPT_25-09-19-08-38-58/stage1_nn
+Tensorboard Directory: /home/harry/Documents/tactile-eureka/text2touch/outputs/text2touch/2025-09-19_08-37-41/runs/allegro_gaitingGPT_25-09-19-08-38-58/stage1_tb
+
+
+PolicyMLP inputs:
+
+Units: [512, 256, 128]
+Input size: 131
+Action size: 16
+Value network: True
+
+
+
+Actor Critic Model:  ActorCritic(
+  (base_encoder): MLP(
+    (mlp): Sequential(
+      (0): Linear(in_features=24, out_features=256, bias=True)
+      (1): ELU(alpha=1.0)
+      (2): Linear(in_features=256, out_features=128, bias=True)
+      (3): ELU(alpha=1.0)
+      (4): Linear(in_features=128, out_features=64, bias=True)
+      (5): ELU(alpha=1.0)
+    )
+  )
+  (actor_policy): PolicyMLP(
+    (actor_mlp): MLP(
+      (mlp): Sequential(
+        (0): Linear(in_features=131, out_features=512, bias=True)
+        (1): ELU(alpha=1.0)
+        (2): Linear(in_features=512, out_features=256, bias=True)
+        (3): ELU(alpha=1.0)
+        (4): Linear(in_features=256, out_features=128, bias=True)
+        (5): ELU(alpha=1.0)
+      )
+    )
+    (value): Linear(in_features=128, out_features=1, bias=True)
+    (mu): Linear(in_features=128, out_features=16, bias=True)
+  )
+)
+RunningMeanStd:  (67,)
+RunningMeanStd:  (1,)
+Horizon length: 8, num_actors: 1024
+Batch size: 8192, minibatch size: 4096: batch_size/minibatch_size = 2.0
+Training for 150000000 steps
+No Filename
+Rotation eval at step 0: 0.0, lambda_reward_curriculum: 0.0 gravity_curriculum: 1e-13
+Error executing job with overrides: ['task=allegro_gaitingGPT', 'max_iterations=150000000', 'train=allegro_gaiting_ppo', 'task.env.success_tolerance=0.015', 'task.env.obj_name=rand', 'task.env.lambda_av_penalty=0.5', 'task.env.lamda_good_contact=0.1', 'task.env.lamda_bad_contact=0.2', 'task.env.lambda_pose_penalty=0.5', 'task.env.lambda_torque_penalty=0.05', 'task.env.lambda_work_penalty=0.1', 'task.rand_params.rand_pivot_axel=full_rand', 'task.rand_params.rand_hand_orn=True', 'task.curriculum.reward_curriculum.active=True', 'task.curriculum.gravity_curriculum.active=True', 'task.enabled_obs.bool_tip_contacts=True', 'task.enabled_obs.net_tip_contact_force_mags=True', 'task.enabled_obs.tip_contact_pose=True', 'task.enabled_history_obs.bool_tip_contacts=True', 'task.enabled_history_obs.net_tip_contact_force_mags=True', 'task.enabled_history_obs.tip_contact_pose=True', 'task.priv_obs=True', 'task.history_obs=False', 'train.algo=PPO', 'train.ppo.priv_info=True', 'train.ppo.proprio_adapt=False', 'train.ppo.use_proprio_hist_teacher=False', 'num_envs=1024', 'train.ppo.minibatch_size=4096']
+Traceback (most recent call last):
+  File "/home/harry/Documents/tactile-eureka/text2touch/../allegro_gym/smg_gym/ppo_adapt_helpers/train.py", line 144, in main
+    agent.train()
+  File "/home/harry/Documents/tactile-eureka/allegro_gym/smg_gym/utils/ppo_adapt_utils/ppo/ppo.py", line 253, in train
+    self.obs = self.env.reset()
+  File "/home/harry/Documents/tactile-eureka/allegro_gym/smg_gym/tasks/base_vec_task.py", line 482, in reset
+    self.step(zero_actions)
+  File "/home/harry/Documents/tactile-eureka/allegro_gym/smg_gym/tasks/base_vec_task.py", line 408, in step
+    self.post_physics_step()
+  File "/home/harry/Documents/tactile-eureka/allegro_gym/smg_gym/tasks/base_allegro.py", line 1477, in post_physics_step
+    self.compute_reward()
+  File "/home/harry/Documents/tactile-eureka/allegro_gym/smg_gym/tasks/gaiting/allegro_gaitinggpt.py", line 869, in compute_reward
+    self.rew_buf[:], self.rew_dict = compute_reward(self.object_pos, self.goal_pos)
+AttributeError: 'AllegroGaiting' object has no attribute 'object_pos'
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.

@@ -1,0 +1,16 @@
+[2025-09-19 08:35:50,765][root][INFO] - Workspace: /home/harry/Documents/tactile-eureka/text2touch/outputs/text2touch/2025-09-19_08-35-50
+[2025-09-19 08:35:50,765][root][INFO] - Project Root: /home/harry/Documents/tactile-eureka/text2touch
+[2025-09-19 08:35:50,765][root][INFO] - LLM Provider: openai
+[2025-09-19 08:35:50,765][root][INFO] - Using LLM: gpt-5-nano
+[2025-09-19 08:35:50,765][root][INFO] - Task: allegro_gaiting
+[2025-09-19 08:35:50,765][root][INFO] - env: allegro_gaiting
+[2025-09-19 08:35:50,765][root][INFO] - Task description: To imbue the agent with the ability to reposition and reorient objects to a target position and orientation by re-grasping or finger gaiting, where contacts with the object must be detached and re-positioned locally during manipulation.
+[2025-09-19 08:35:50,765][root][INFO] - Gravity Curriculum: True
+[2025-09-19 08:35:50,765][root][INFO] - Bonus Penalty: False
+[2025-09-19 08:35:50,765][root][INFO] - Modified Reward Signature: False
+[2025-09-19 08:35:50,766][root][INFO] - Using Checkpoint: False
+[2025-09-19 08:35:50,979][root][INFO] - got client
+[2025-09-19 08:35:50,980][root][INFO] - Iteration 0: Generating 2 samples with gpt-5-nano
+[2025-09-19 08:37:21,339][httpx][INFO] - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-09-19 08:37:21,351][root][INFO] - Iteration 0: Prompt Tokens: 4088, Completion Tokens: 52204, Total Tokens: 56292
+[2025-09-19 08:37:21,351][root][INFO] - Iteration 0: Processing Code Run 0

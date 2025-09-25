@@ -1,0 +1,42 @@
+Importing module 'gym_38' (/home/harry/Documents/tactile-eureka/isaacgym/python/isaacgym/_bindings/linux-x86_64/gym_38.so)
+Setting GYM_USD_PLUG_INFO_PATH to /home/harry/Documents/tactile-eureka/isaacgym/python/isaacgym/_bindings/linux-x86_64/usd/plugInfo.json
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+/home/harry/miniconda3/envs/eureka/lib/python3.8/site-packages/torch/utils/cpp_extension.py:25: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html
+  from pkg_resources import packaging  # type: ignore[attr-defined]
+/home/harry/miniconda3/envs/eureka/lib/python3.8/site-packages/pkg_resources/__init__.py:3154: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('mpl_toolkits')`.
+Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+  declare_namespace(pkg)
+/home/harry/miniconda3/envs/eureka/lib/python3.8/site-packages/pkg_resources/__init__.py:3154: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('google')`.
+Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+  declare_namespace(pkg)
+PyTorch version 2.0.0+cu117
+Device count 1
+/home/harry/Documents/tactile-eureka/isaacgym/python/isaacgym/_bindings/src/gymtorch
+Using /home/harry/.cache/torch_extensions/py38_cu117 as PyTorch extensions root...
+Emitting ninja build file /home/harry/.cache/torch_extensions/py38_cu117/gymtorch/build.ninja...
+Building extension module gymtorch...
+Allowing ninja to set a default number of workers... (overridable by setting the environment variable MAX_JOBS=N)
+ninja: no work to do.
+Loading extension module gymtorch...
+/home/harry/Documents/tactile-eureka/isaacgym/python/isaacgym/torch_utils.py:135: DeprecationWarning: `np.float` is a deprecated alias for the builtin `float`. To silence this warning, use `float` by itself. Doing this will not modify any behavior and is safe. If you specifically wanted the numpy scalar type, use `np.float64` here.
+Deprecated in NumPy 1.20; for more details and guidance: https://numpy.org/devdocs/release/1.20.0-notes.html#deprecations
+  def get_axis_params(value, axis_idx, x_value=0., dtype=np.float, n_dims=3):
+Traceback (most recent call last):
+  File "/home/harry/Documents/tactile-eureka/text2touch/../allegro_gym/smg_gym/ppo_adapt_helpers/train.py", line 26, in <module>
+    from smg_gym.tasks import task_map 
+  File "/home/harry/Documents/tactile-eureka/allegro_gym/smg_gym/tasks/__init__.py", line 4, in <module>
+    import smg_gym.tasks.gaiting.allegro_gaitinggpt as allegro_gaitinggpt
+  File "/home/harry/Documents/tactile-eureka/allegro_gym/smg_gym/tasks/gaiting/allegro_gaitinggpt.py", line 1375, in <module>
+    def compute_reward(active_pos: torch.Tensor, active_quat: torch.Tensor, n_tip_contacts: torch.Tensor, n_good_contacts: torch.Tensor) -> Tuple[torch.Tensor, Dict[str, torch.Tensor]]:
+  File "/home/harry/miniconda3/envs/eureka/lib/python3.8/site-packages/torch/jit/_script.py", line 1341, in script
+    fn = torch._C._jit_script_compile(
+RuntimeError: 
+undefined value component_re:
+  File "/home/harry/Documents/tactile-eureka/allegro_gym/smg_gym/tasks/gaiting/allegro_gaitinggpt.py", line 1424
+
+    # Total reward is the sum of components
+    total_reward = component_pos + component_ori + component_detach + component_re
+                                                                      ~~~~~~~~~~~~ <--- HERE
+
