@@ -81,13 +81,21 @@ This codebase is released under [MIT License](LICENSE).
 If you find our work useful, please consider citing us!
 
 ```bibtex
-@inproceedings{
-    field2025texttouch,
-    title={Text2Touch: Tactile In-Hand Manipulation with {LLM}-Designed Reward Functions},
-    author={Harrison Field and Max Yang and Yijiong Lin and Efi Psomopoulou and David A.W. Barton and Nathan F. Lepora},
-    booktitle={9th Annual Conference on Robot Learning},
-    year={2025},
-    url={https://openreview.net/forum?id=U9zcbQVDGa}
-    }
+@InProceedings{pmlr-v305-field25a,
+  title = 	 {Text2Touch: Tactile In-Hand Manipulation with LLM-Designed Reward Functions},
+  author =       {Field, Harrison and Yang, Max and Lin, Yijiong and Psomopoulou, Efi and Barton, David A.W. and Lepora, Nathan F.},
+  booktitle = 	 {Proceedings of The 9th Conference on Robot Learning},
+  pages = 	 {2847--2887},
+  year = 	 {2025},
+  editor = 	 {Lim, Joseph and Song, Shuran and Park, Hae-Won},
+  volume = 	 {305},
+  series = 	 {Proceedings of Machine Learning Research},
+  month = 	 {27--30 Sep},
+  publisher =    {PMLR},
+  pdf = 	 {https://raw.githubusercontent.com/mlresearch/v305/main/assets/field25a/field25a.pdf},
+  url = 	 {https://proceedings.mlr.press/v305/field25a.html},
+  abstract = 	 {Large language models (LLMs) are beginning to automate reward design for dexterous manipulation. However, no prior work has considered tactile sensing, which is known to be critical for human-like dexterity. We present Text2Touch, bringing LLM-crafted rewards to the challenging task of multi-axis in-hand object rotation with real-world vision based tactile sensing in palm-up and palm-down configurations. Our prompt engineering strategy scales to over 70 environment variables, and sim-to-real distillation enables successful policy transfer to a tactile-enabled fully actuated four-fingered dexterous robot hand. Text2Touch significantly outperforms a carefully tuned human-engineered baseline, demonstrating superior rotation speed and stability while relying on reward functions that are an order of magnitude shorter and simpler. These results illustrate how LLM-designed rewards can significantly reduce the time from concept to deployable dexterous tactile skills, supporting more rapid and scalable multimodal robot learning.}
+}
+
 ```
 
